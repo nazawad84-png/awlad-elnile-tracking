@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تتبع الشحنة #1368 - أولاد النيل للشحن والسفريات</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --nile: #0B3C5D;
+      --nile-dark: #061B2B;
+      --nile-light: #14517A;
+      --obsidian: #0A0D12;
+      --charcoal: #151A22;
+      --tealaccent: #1D6E8C;
+      --gold: #D4AF37;
+      --gold-light: #E8C96A;
+      --gold-dark: #A9841F;
+      --surface: #F4F6F9;
+    }
+
+    body {
+      font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--surface);
+      color: #0F293A;
+      margin: 0;
+    }
+
+    /* Brand helper classes (compatible with Tailwind v3 & v4) */
+    .bg-obsidian { background-color: var(--obsidian); }
+    .bg-charcoal { background-color: var(--charcoal); }
+    .bg-nile { background-color: var(--nile); }
+    .bg-nile-light { background-color: var(--nile-light); }
+    .bg-nile-soft { background-color: rgba(11, 60, 93, 0.1); }
+    .bg-gold { background-color: var(--gold); }
+    .bg-gold-soft { background-color: rgba(212, 175, 55, 0.16); }
+    .bg-gold-pill { background-color: rgba(212, 175, 55, 0.25); }
+    .bg-surface { background-color: var(--surface); }
+    .bg-obsidian-soft { background-color: rgba(10, 13, 18, 0.06); }
+    .bg-obsidian-overlay { background-color: rgba(10, 13, 18, 0.72); }
+    .bg-obsidian-bar { background-color: rgba(10, 13, 18, 0.85); }
+    .bg-obsidian-dim { background-color: rgba(10, 13, 18, 0.6); }
+
+    .text-obsidian { color: var(--obsidian); }
+    .text-nile { color: var(--nile); }
+    .text-tealaccent { color: var(--tealaccent); }
+    .text-gold { color: var(--gold); }
+    .text-gold-light { color: var(--gold-light); }
+    .text-gold-dark { color: var(--gold-dark); }
+
+    .border-gold { border-color: var(--gold); }
+    .border-gold-soft { border-color: rgba(212, 175, 55, 0.35); }
+    .border-gold-strong { border-color: rgba(212, 175, 55, 0.55); }
+    .border-nile { border-color: var(--nile); }
+    .border-nile-soft { border-color: rgba(11, 60, 93, 0.22); }
+
+    .hover-gold-light:hover { background-color: var(--gold-light); }
+    .hover-nile-light:hover { background-color: var(--nile-light); }
+    .hover-nile:hover { background-color: var(--nile); }
+    .hover-gold-soft:hover { background-color: rgba(212, 175, 55, 0.2); }
+    .hover-charcoal:hover { background-color: var(--charcoal); }
+    .focus-gold:focus { border-color: var(--gold); }
+
+    .top-bar-gradient {
+      background: linear-gradient(to left, var(--obsidian), var(--nile), var(--gold));
+    }
+    .progress-gradient {
+      background: linear-gradient(to left, var(--obsidian), var(--nile), var(--gold));
+    }
+    html[dir="ltr"] .top-bar-gradient,
+    html[dir="ltr"] .progress-gradient {
+      background: linear-gradient(to right, var(--obsidian), var(--nile), var(--gold));
+    }
+    .active-card-gradient {
+      background: linear-gradient(to left, rgba(212, 175, 55, 0.16), #FFFFFF);
+    }
+    html[dir="ltr"] .active-card-gradient {
+      background: linear-gradient(to right, rgba(212, 175, 55, 0.16), #FFFFFF);
+    }
+
+    .shadow-card { box-shadow: 0 8px 30px rgba(10, 13, 18, 0.07); }
+    .shadow-soft { box-shadow: 0 4px 16px rgba(11, 60, 93, 0.07); }
+
+    @keyframes activePulse {
+      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+      70% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+    }
+    .pulse-ring {
+      animation: activePulse 2.2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .progress-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      animation: shimmer 2.4s infinite;
+    }
+
+    @keyframes pingDot {
+      75%, 100% { transform: scale(2); opacity: 0; }
+    }
+    .ping-dot {
+      animation: pingDot 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+      background-color: var(--gold);
+    }
+
+    @media print {
+      header, .no-print, #admin-drawer-overlay, #toast {
+        display: none !important;
+      }
+      body { background: #ffffff !important; }
+      .shadow-card, .shadow-soft {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] hidden items-center gap-2.5 bg-obsidian text-white px-5 py-3 rounded-xl shadow-2xl border border-gold-strong text-sm font-semibold">
+    <svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-obsidian text-white shadow-lg border-b border-gold-soft">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none min-w-0">
+        <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-nile border-2 border-gold overflow-hidden shadow-md shrink-0">
+          <img alt="شعار أولاد النيل للشحن والسفريات" class="brand-logo-img w-full h-full object-cover" />
+        </div>
+        <div class="leading-tight truncate">
+          <h1 id="brand-name" class="text-sm sm:text-lg font-extrabold tracking-tight text-white truncate">أولاد النيل للشحن والسفريات</h1>
+          <p id="brand-subtitle" class="text-xs text-gold-light font-medium hidden sm:block">جودة - ثقة - سرعة</p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <input id="logo-file-input" type="file" accept="image/*" class="hidden" />
+        <button id="change-logo-btn" type="button" title="تغيير الشعار"
+          class="hidden md:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-charcoal hover:bg-white/10 border border-gold-soft text-xs sm:text-sm font-semibold transition-all">
+          <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+          </svg>
+          <span id="upload-logo-text">تغيير الشعار</span>
+        </button>
+
+        <div class="relative" id="lang-dropdown-wrapper">
+          <button id="lang-btn" type="button" aria-expanded="false" aria-haspopup="true"
+            class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-charcoal hover:bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold transition-all">
+            <span>🌐</span>
+            <span id="lang-current-code">AR</span>
+            <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div id="lang-menu" class="hidden absolute top-full mt-2 end-0 w-40 bg-white text-slate-800 rounded-xl shadow-xl border border-slate-200 overflow-hidden z-50">
+            <button type="button" data-lang="ar" class="lang-option w-full flex items-center justify-between px-4 py-2.5 text-sm font-semibold hover:bg-slate-100 text-nile">
+              <span class="flex items-center gap-2"><span>🇸🇦</span> <span>العربية</span></span>
+              <span class="lang-check text-gold font-bold">✓</span>
+            </button>
+            <button type="button" data-lang="en" class="lang-option w-full flex items-center justify-between px-4 py-2.5 text-sm font-semibold hover:bg-slate-100 text-slate-700 border-t border-slate-100">
+              <span class="flex items-center gap-2"><span>🇬🇧</span> <span>English</span></span>
+              <span class="lang-check text-gold font-bold hidden">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="open-admin-btn" type="button"
+          class="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-gold hover-gold-light text-obsidian font-extrabold text-xs sm:text-sm shadow-md transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/>
+          </svg>
+          <span id="admin-btn-text">لوحة التحكم</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6">
+
+    <!-- 1. Summary Card -->
+    <section class="bg-white rounded-2xl shadow-card border border-slate-200/80 overflow-hidden">
+      <div class="h-2 top-bar-gradient"></div>
+      <div class="p-5 sm:p-8">
+        <!-- Print Header -->
+        <div class="hidden print:flex items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-200">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-full bg-nile border-2 border-gold overflow-hidden shrink-0">
+              <img alt="شعار أولاد النيل للشحن والسفريات" class="brand-logo-img w-full h-full object-cover" />
+            </div>
+            <div>
+              <h2 class="text-xl font-extrabold text-obsidian">أولاد النيل للشحن والسفريات</h2>
+              <p class="text-xs font-semibold text-slate-600">جودة - ثقة - سرعة • نظام تتبع الشحنات الدولي</p>
+            </div>
+          </div>
+          <div id="print-phones" class="text-xs font-bold text-nile text-end leading-relaxed" dir="ltr"></div>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <p id="greeting-text" class="text-sm sm:text-base text-slate-500 font-semibold mb-1">مرحباً 👋</p>
+            <div class="flex flex-wrap items-center gap-3">
+              <h2 id="display-shipment-id" class="text-2xl sm:text-3xl font-extrabold text-obsidian tracking-tight" dir="ltr">#1368</h2>
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-soft border border-gold-strong text-obsidian font-bold text-xs sm:text-sm">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="ping-dot absolute inline-flex h-full w-full rounded-full opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gold"></span>
+                </span>
+                <span id="status-badge-text">في أسوان</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button id="share-btn" type="button"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface hover:bg-slate-200 text-nile font-semibold text-xs sm:text-sm border border-slate-200 transition-all">
+              <svg class="w-4 h-4 text-tealaccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/>
+              </svg>
+              <span id="share-btn-text">مشاركة الرابط</span>
+            </button>
+            <button id="print-btn" type="button"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian hover-charcoal text-white font-semibold text-xs sm:text-sm shadow-sm border border-gold-soft transition-all">
+              <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z"/>
+              </svg>
+              <span id="print-btn-text">طباعة</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Details Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-6">
+          <div class="p-4 rounded-xl bg-surface border border-slate-200/70 flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-obsidian text-gold flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <span id="label-sender" class="block text-xs text-slate-500 font-medium mb-0.5">المرسل</span>
+              <span id="value-sender" class="block text-sm sm:text-base font-bold text-obsidian break-words">النذير اكتوبر</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-surface border border-slate-200/70 flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-nile-soft text-nile flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <span id="label-receiver" class="block text-xs text-slate-500 font-medium mb-0.5">المستلم</span>
+              <span id="value-receiver" class="block text-sm sm:text-base font-bold text-obsidian break-words">وليد فرنسا</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-surface border border-slate-200/70 flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-gold-soft text-gold-dark flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <span id="label-destination" class="block text-xs text-slate-500 font-medium mb-0.5">الوجهة</span>
+              <span id="value-destination" class="block text-sm sm:text-base font-bold text-obsidian break-words">عطبرة</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-surface border border-slate-200/70 flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <span id="label-packages" class="block text-xs text-slate-500 font-medium mb-0.5">عدد الطرود</span>
+              <span id="value-packages" class="block text-sm sm:text-base font-bold text-obsidian">1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Phones -->
+        <div id="phones-bar" class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <span id="label-contact" class="font-bold text-nile flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-gold-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+            </svg>
+            <span>أرقام التواصل:</span>
+          </span>
+          <div id="contact-phones-list" class="flex flex-wrap items-center gap-2" dir="ltr"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Progress Bar -->
+    <section class="bg-white rounded-2xl shadow-card border border-slate-200/80 p-5 sm:p-7">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="progress-title" class="text-base sm:text-lg font-bold text-obsidian flex items-center gap-2">
+          <svg class="w-5 h-5 text-gold-dark" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/>
+          </svg>
+          <span>نسبة التقدم</span>
+        </h3>
+        <span id="progress-percent" class="text-xl sm:text-2xl font-extrabold text-nile" dir="ltr">27%</span>
+      </div>
+      <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden border border-slate-200 p-0.5">
+        <div id="progress-fill" class="relative h-full progress-gradient rounded-full progress-shimmer transition-all duration-700 ease-out" style="width: 0%;"></div>
+      </div>
+      <div class="flex items-center justify-between mt-3 text-xs sm:text-sm font-semibold text-slate-500">
+        <span id="progress-start">البداية</span>
+        <span id="progress-completed" class="px-3 py-1 rounded-full bg-obsidian-soft text-obsidian font-bold">3 / 11 مكتمل</span>
+        <span id="progress-end">النهاية</span>
+      </div>
+    </section>
+
+    <!-- 3. Tracking Timeline -->
+    <section class="bg-white rounded-2xl shadow-card border border-slate-200/80 p-5 sm:p-8">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
+        <h3 id="timeline-title" class="text-lg sm:text-xl font-extrabold text-obsidian flex items-center gap-2.5">
+          <span class="w-2.5 h-6 rounded-full bg-gold inline-block"></span>
+          <span>الجدول الزمني للتتبع</span>
+        </h3>
+        <span id="timeline-count" class="text-xs font-bold px-3 py-1 rounded-full bg-surface text-slate-700 border border-slate-200">11 مرحلة</span>
+      </div>
+      <ol id="timeline-list" class="relative space-y-0"></ol>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto bg-obsidian text-slate-300 border-t border-gold-soft py-6">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center gap-3 text-center">
+      <div class="w-12 h-12 rounded-full bg-nile border-2 border-gold overflow-hidden shadow-md">
+        <img alt="شعار أولاد النيل للشحن والسفريات" class="brand-logo-img w-full h-full object-cover" />
+      </div>
+      <p id="footer-text" class="text-xs sm:text-sm text-slate-300 font-semibold">
+        © 2026 أولاد النيل للشحن والسفريات - جميع الحقوق محفوظة
+      </p>
+    </div>
+  </footer>
+
+  <!-- Admin Control Panel Drawer -->
+  <div id="admin-drawer-overlay" class="fixed inset-0 z-50 hidden bg-obsidian-overlay backdrop-blur-sm no-print">
+    <div id="admin-drawer" class="absolute inset-y-0 end-0 w-full max-w-2xl bg-charcoal text-white shadow-2xl border-s border-gold-soft flex flex-col overflow-hidden">
+
+      <div class="bg-obsidian px-5 py-4 border-b border-gold-soft flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-full bg-nile border-2 border-gold overflow-hidden shrink-0">
+            <img alt="شعار أولاد النيل" class="brand-logo-img w-full h-full object-cover" />
+          </div>
+          <div class="truncate">
+            <h4 class="text-base sm:text-lg font-extrabold text-gold truncate">لوحة التحكم الكاملة</h4>
+            <p class="text-xs text-slate-400 truncate">يتم حفظ جميع التعديلات تلقائياً في المتصفح</p>
+          </div>
+        </div>
+        <button id="close-admin-btn" type="button" class="text-slate-300 hover:text-white p-2 rounded-xl hover:bg-white/10 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="bg-obsidian-bar px-5 pt-3 flex items-center gap-2 border-b border-white/10 shrink-0 overflow-x-auto">
+        <button type="button" data-tab="info" class="admin-tab px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 border-gold text-gold bg-charcoal transition-colors whitespace-nowrap">
+          بيانات الشحنة
+        </button>
+        <button type="button" data-tab="stages" class="admin-tab px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-white transition-colors whitespace-nowrap">
+          إدارة المراحل (<span id="admin-stages-count">11</span>)
+        </button>
+        <button type="button" data-tab="backup" class="admin-tab px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-white transition-colors whitespace-nowrap">
+          النسخ الاحتياطي والرابط
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <!-- TAB 1: Info -->
+        <div id="tab-info" class="admin-tab-content space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="edit-shipment-id" class="block text-xs font-bold text-gold-light mb-1.5">رقم الشحنة (ID)</label>
+              <input id="edit-shipment-id" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus-gold outline-none text-sm" dir="ltr" />
+            </div>
+            <div>
+              <label for="edit-packages" class="block text-xs font-bold text-gold-light mb-1.5">عدد الطرود</label>
+              <input id="edit-packages" type="number" min="1" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus-gold outline-none text-sm" />
+            </div>
+            <div>
+              <label for="edit-sender" class="block text-xs font-bold text-gold-light mb-1.5">المرسل (عربي)</label>
+              <input id="edit-sender" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus-gold outline-none text-sm" />
+            </div>
+            <div>
+              <label for="edit-sender-en" class="block text-xs font-bold text-gold-light mb-1.5">Sender (EN)</label>
+              <input id="edit-sender-en" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus-gold outline-none text-sm" dir="ltr" />
+            </div>
+            <div>
+              <label for="edit-receiver" class="block text-xs font-bold text-gold-light mb-1.5">المستلم (عربي)</label>
+              <input id="edit-receiver" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus-gold outline-none text-sm" />
+            </div>
+            <div>
+              <label for="edit-receiver-en" class="block text-xs font-bold text-gold-light mb-1.5">Receiver (EN)</label>
+              <input id="edit-receiver-en" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus-gold outline-none text-sm" dir="ltr" />
+            </div>
+            <div>
+              <label for="edit-destination" class="block text-xs font-bold text-gold-light mb-1.5">الوجهة (عربي)</label>
+              <input id="edit-destination" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus-gold outline-none text-sm" />
+            </div>
+            <div>
+              <label for="edit-destination-en" class="block text-xs font-bold text-gold-light mb-1.5">Destination (EN)</label>
+              <input id="edit-destination-en" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus-gold outline-none text-sm" dir="ltr" />
+            </div>
+            <div>
+              <label for="edit-greeting" class="block text-xs font-bold text-gold-light mb-1.5">رسالة الترحيب (عربي)</label>
+              <input id="edit-greeting" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus-gold outline-none text-sm" />
+            </div>
+            <div>
+              <label for="edit-greeting-en" class="block text-xs font-bold text-gold-light mb-1.5">Greeting (EN)</label>
+              <input id="edit-greeting-en" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus-gold outline-none text-sm" dir="ltr" />
+            </div>
+          </div>
+
+          <div>
+            <label for="edit-phones" class="block text-xs font-bold text-gold-light mb-1.5">أرقام التواصل (افصل بينها بفاصلة)</label>
+            <input id="edit-phones" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus-gold outline-none text-sm" dir="ltr" placeholder="01113237776, 01035021598, 01156918664" />
+          </div>
+
+          <div class="pt-3 border-t border-white/10 flex flex-wrap items-center gap-3">
+            <button id="admin-change-logo-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian hover-nile border border-gold-strong text-gold text-xs sm:text-sm font-bold transition-all">
+              <span>تغيير الشعار (يحفظ تلقائياً)</span>
+            </button>
+            <button id="admin-reset-logo-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-300 text-xs sm:text-sm font-semibold transition-all">
+              استعادة الشعار الافتراضي
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 2: Stages -->
+        <div id="tab-stages" class="admin-tab-content hidden space-y-3">
+          <div class="flex items-center justify-between gap-2 pb-2">
+            <p class="text-xs text-slate-300">قم بتعديل حالة كل مرحلة، الاسم، الأيقونة، والتاريخ والوقت.</p>
+            <button id="add-stage-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gold hover-gold-light text-obsidian font-extrabold text-xs shadow transition-all shrink-0">
+              <span>+ إضافة مرحلة جديدة</span>
+            </button>
+          </div>
+          <div id="admin-stages-list" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 3: Backup -->
+        <div id="tab-backup" class="admin-tab-content hidden space-y-4">
+          <div class="p-4 rounded-xl bg-obsidian border border-white/10 space-y-3">
+            <h5 class="text-sm font-bold text-gold">رابط المشاركة المباشر</h5>
+            <p class="text-xs text-slate-400">رابط يحتوي على رقم الشحنة الحالي (يعمل كرابط عام بعد رفع الملف على استضافة مثل GitHub Pages أو Netlify).</p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="share-url-input" type="text" readonly class="flex-1 px-3 py-2 rounded-xl bg-charcoal border border-white/15 text-slate-200 text-xs outline-none" dir="ltr" />
+              <button id="copy-share-url-btn" type="button" class="px-4 py-2 rounded-xl bg-gold hover-gold-light text-obsidian font-bold text-xs whitespace-nowrap transition-all">نسخ الرابط</button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-obsidian border border-white/10 space-y-3">
+            <h5 class="text-sm font-bold text-gold">النسخ الاحتياطي (JSON)</h5>
+            <p class="text-xs text-slate-400">قم بتصدير بيانات الشحنة كملف JSON أو استيراد ملف محفوظ مسبقاً.</p>
+            <div class="flex flex-wrap gap-2">
+              <button id="export-json-btn" type="button" class="px-4 py-2.5 rounded-xl bg-nile hover-nile-light text-white font-bold text-xs transition-all">تصدير البيانات (Export JSON)</button>
+              <input id="import-json-input" type="file" accept="application/json" class="hidden" />
+              <button id="import-json-btn" type="button" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition-all">استيراد ملف (Import JSON)</button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-red-950/40 border border-red-500/30 space-y-3">
+            <h5 class="text-sm font-bold text-red-400">إعادة تعيين للوضع الافتراضي</h5>
+            <p class="text-xs text-slate-300">سيؤدي هذا إلى استرجاع بيانات الشحنة #1368 الأصلية والمراحل الـ 11 الافتراضية.</p>
+            <button id="reset-default-btn" type="button" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition-all">إعادة تعيين للوضع الافتراضي</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-obsidian px-5 py-3.5 border-t border-gold-soft flex items-center justify-between gap-3 shrink-0">
+        <span class="text-xs text-emerald-400 font-semibold">● الحفظ التلقائي مفعل</span>
+        <button id="done-admin-btn" type="button" class="px-5 py-2 rounded-xl bg-gold hover-gold-light text-obsidian font-extrabold text-xs sm:text-sm transition-all">
+          إغلاق وعرض الصفحة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'awlad_elnile_tracking_data_v1';
+    const LOGO_STORAGE_KEY = 'awlad_elnile_custom_logo_v1';
+
+    const DEFAULT_LOGO_SVG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#061B2B"/>
+            <stop offset="100%" stop-color="#0B3C5D"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="120" rx="60" fill="url(#bg)"/>
+        <path d="M22 72 Q42 60 60 72 T98 72" fill="none" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/>
+        <path d="M28 84 Q45 75 60 84 T92 84" fill="none" stroke="#E8C96A" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+        <text x="60" y="54" text-anchor="middle" fill="#D4AF37" font-family="sans-serif" font-size="28" font-weight="800">NILE</text>
+      </svg>`
+    );
+
+    const DEFAULT_STATE = {
+      shipmentId: '1368',
+      greetingAr: 'مرحباً 👋',
+      greetingEn: 'Hello 👋',
+      senderAr: 'النذير اكتوبر',
+      senderEn: 'Al-Nazir October',
+      receiverAr: 'وليد فرنسا',
+      receiverEn: 'Waleed France',
+      destinationAr: 'عطبرة',
+      destinationEn: 'Atbara',
+      packages: 1,
+      phones: '01113237776, 01035021598, 01156918664',
+      steps: [
+        { icon: '🆕', titleAr: 'جديد', titleEn: 'New', date: '17/12/2026', time: '15:45', completed: true },
+        { icon: '📦', titleAr: 'جاهزة للشحن', titleEn: 'Ready to Ship', date: '17/12/2026', time: '19:31', completed: true },
+        { icon: '🛃', titleAr: 'في أسوان', titleEn: 'In Aswan', date: '21/12/2026', time: '15:45', completed: true },
+        { icon: '⏳', titleAr: 'في المعبر المصري', titleEn: 'At Egyptian Crossing', date: '', time: '', completed: false },
+        { icon: '⏳', titleAr: 'في المعبر السوداني', titleEn: 'At Sudanese Crossing', date: '', time: '', completed: false },
+        { icon: '⏳', titleAr: 'قيد التخليص الجمركي', titleEn: 'Under Customs Clearance', date: '', time: '', completed: false },
+        { icon: '⏳', titleAr: 'خرج من الجمارك', titleEn: 'Cleared Customs', date: '', time: '', completed: false },
+        { icon: '⏳', titleAr: 'شحنت للوجهة النهائية', titleEn: 'Shipped to Final Destination', date: '', time: '', completed: false },
+        { icon: '⏳', titleAr: 'وصلت', titleEn: 'Arrived', date: '', time: '', completed: false },
+        { icon: '⏳', titleAr: 'تم التسليم', titleEn: 'Delivered', date: '', time: '', completed: false },
+        { icon: '⏳', titleAr: 'تأكيد استلام', titleEn: 'Receipt Confirmed', date: '', time: '', completed: false }
+      ]
+    };
+
+    const uiText = {
+      ar: {
+        docTitle: 'تتبع الشحنة - أولاد النيل للشحن والسفريات',
+        brandName: 'أولاد النيل للشحن والسفريات',
+        brandSubtitle: 'جودة - ثقة - سرعة',
+        uploadLogoText: 'تغيير الشعار',
+        langCode: 'AR',
+        adminBtn: 'لوحة التحكم',
+        shareBtn: 'مشاركة الرابط',
+        printBtn: 'طباعة',
+        labelSender: 'المرسل',
+        labelReceiver: 'المستلم',
+        labelDestination: 'الوجهة',
+        labelPackages: 'عدد الطرود',
+        labelContact: 'أرقام التواصل:',
+        progressTitle: 'نسبة التقدم',
+        progressStart: 'البداية',
+        progressEnd: 'النهاية',
+        timelineTitle: 'الجدول الزمني للتتبع',
+        footerText: '© 2026 أولاد النيل للشحن والسفريات - جميع الحقوق محفوظة',
+        completedLabel: 'مكتمل',
+        currentLabel: 'الحالة الحالية',
+        pendingLabel: 'قيد الانتظار',
+        copiedToast: 'تم نسخ رابط تتبع الشحنة بنجاح!',
+        logoUpdatedToast: 'تم تحديث وحفظ الشعار بنجاح!',
+        resetToast: 'تمت إعادة تعيين البيانات للوضع الافتراضي.',
+        importSuccessToast: 'تم استيراد بيانات الشحنة بنجاح!',
+        importErrorToast: 'ملف JSON غير صالح.'
+      },
+      en: {
+        docTitle: 'Track Shipment - Awlad El-Nile Shipping & Travel',
+        brandName: 'Awlad El-Nile Shipping & Travel',
+        brandSubtitle: 'Quality - Trust - Speed',
+        uploadLogoText: 'Change Logo',
+        langCode: 'EN',
+        adminBtn: 'Control Panel',
+        shareBtn: 'Share Link',
+        printBtn: 'Print',
+        labelSender: 'Sender',
+        labelReceiver: 'Receiver',
+        labelDestination: 'Destination',
+        labelPackages: 'Packages',
+        labelContact: 'Contact:',
+        progressTitle: 'Progress',
+        progressStart: 'Start',
+        progressEnd: 'End',
+        timelineTitle: 'Tracking Timeline',
+        footerText: '© 2026 Awlad El-Nile Shipping & Travel - All rights reserved',
+        completedLabel: 'Completed',
+        currentLabel: 'Current Status',
+        pendingLabel: 'Pending',
+        copiedToast: 'Tracking link copied to clipboard!',
+        logoUpdatedToast: 'Logo updated and saved successfully!',
+        resetToast: 'Data reset to default.',
+        importSuccessToast: 'Shipment data imported successfully!',
+        importErrorToast: 'Invalid JSON file.'
+      }
+    };
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let currentLang = 'ar';
+    let state = loadState();
+
+    function loadState() {
+      let base = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.steps)) base = parsed;
+        }
+      } catch (e) {}
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const queryId = params.get('id');
+        if (queryId && queryId.trim()) base.shipmentId = queryId.trim();
+      } catch (e) {}
+      return base;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateShareUrlField();
+    }
+
+    function applyLogo(src) {
+      document.querySelectorAll('.brand-logo-img').forEach(img => {
+        img.src = src || DEFAULT_LOGO_SVG;
+      });
+    }
+
+    function applySavedLogo() {
+      let customLogo = null;
+      try { customLogo = localStorage.getItem(LOGO_STORAGE_KEY); } catch (e) {}
+      if (customLogo) {
+        applyLogo(customLogo);
+        return;
+      }
+      document.querySelectorAll('.brand-logo-img').forEach(img => {
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = DEFAULT_LOGO_SVG;
+        };
+        img.src = '26109.jpg';
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    function getShareUrl() {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('id', state.shipmentId || '1368');
+        return url.toString();
+      } catch (e) {
+        return `?id=${encodeURIComponent(state.shipmentId || '1368')}`;
+      }
+    }
+
+    function updateShareUrlField() {
+      const input = document.getElementById('share-url-input');
+      if (input) input.value = getShareUrl();
+    }
+
+    function getCurrentFormattedDateTime() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yyyy = now.getFullYear();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const min = String(now.getMinutes()).padStart(2, '0');
+      return { date: `${dd}/${mm}/${yyyy}`, time: `${hh}:${min}` };
+    }
+
+    function renderMainView() {
+      const t = uiText[currentLang];
+      const isAr = currentLang === 'ar';
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      document.title = `#${state.shipmentId} - ${t.docTitle}`;
+
+      document.getElementById('brand-name').textContent = t.brandName;
+      document.getElementById('brand-subtitle').textContent = t.brandSubtitle;
+      document.getElementById('upload-logo-text').textContent = t.uploadLogoText;
+      document.getElementById('lang-current-code').textContent = t.langCode;
+      document.getElementById('admin-btn-text').textContent = t.adminBtn;
+      document.getElementById('share-btn-text').textContent = t.shareBtn;
+      document.getElementById('print-btn-text').textContent = t.printBtn;
+      document.getElementById('label-sender').textContent = t.labelSender;
+      document.getElementById('label-receiver').textContent = t.labelReceiver;
+      document.getElementById('label-destination').textContent = t.labelDestination;
+      document.getElementById('label-packages').textContent = t.labelPackages;
+      document.querySelector('#label-contact span').textContent = t.labelContact;
+      document.querySelector('#progress-title span').textContent = t.progressTitle;
+      document.getElementById('progress-start').textContent = t.progressStart;
+      document.getElementById('progress-end').textContent = t.progressEnd;
+      document.querySelector('#timeline-title span:last-child').textContent = t.timelineTitle;
+      document.getElementById('footer-text').textContent = t.footerText;
+
+      document.getElementById('greeting-text').textContent = isAr ? state.greetingAr : (state.greetingEn || state.greetingAr);
+      document.getElementById('display-shipment-id').textContent = `#${state.shipmentId}`;
+      document.getElementById('value-sender').textContent = isAr ? state.senderAr : (state.senderEn || state.senderAr);
+      document.getElementById('value-receiver').textContent = isAr ? state.receiverAr : (state.receiverEn || state.receiverAr);
+      document.getElementById('value-destination').textContent = isAr ? state.destinationAr : (state.destinationEn || state.destinationAr);
+      document.getElementById('value-packages').textContent = state.packages;
+
+      const phones = (state.phones || '').split(',').map(p => p.trim()).filter(Boolean);
+      const phonesList = document.getElementById('contact-phones-list');
+      phonesList.innerHTML = phones.map(p => {
+        const safe = escapeHtml(p);
+        const tel = encodeURIComponent(p);
+        return `<a href="tel:${tel}" class="px-2.5 py-1 rounded-lg bg-obsidian-soft hover-gold-soft text-obsidian font-bold text-xs border border-slate-200 transition-colors">${safe}</a>`;
+      }).join('');
+      document.getElementById('print-phones').textContent = phones.join(' • ');
+
+      const total = state.steps.length || 1;
+      const completedIndices = state.steps.map((s, i) => s.completed ? i : -1).filter(i => i !== -1);
+      const completedCount = completedIndices.length;
+      const lastCompletedIdx = completedIndices.length ? completedIndices[completedIndices.length - 1] : -1;
+      const percent = Math.round((completedCount / total) * 100);
+
+      const statusBadge = document.getElementById('status-badge-text');
+      if (lastCompletedIdx >= 0) {
+        const activeStep = state.steps[lastCompletedIdx];
+        statusBadge.textContent = isAr ? activeStep.titleAr : (activeStep.titleEn || activeStep.titleAr);
+      } else {
+        statusBadge.textContent = t.pendingLabel;
+      }
+
+      document.getElementById('progress-percent').textContent = `${percent}%`;
+      document.getElementById('progress-fill').style.width = `${percent}%`;
+      document.getElementById('progress-completed').textContent = isAr
+        ? `${completedCount} / ${state.steps.length} مكتمل`
+        : `${completedCount} / ${state.steps.length} Completed`;
+      document.getElementById('timeline-count').textContent = isAr
+        ? `${state.steps.length} مرحلة`
+        : `${state.steps.length} Stages`;
+      document.getElementById('admin-stages-count').textContent = state.steps.length;
+
+      const list = document.getElementById('timeline-list');
+      list.innerHTML = '';
+
+      state.steps.forEach((step, idx) => {
+        const isLast = idx === state.steps.length - 1;
+        const isActive = idx === lastCompletedIdx;
+        const isCompleted = step.completed && !isActive;
+
+        const lineColor = step.completed && idx < lastCompletedIdx ? 'bg-nile' : 'bg-slate-200';
+
+        let nodeClasses = 'bg-slate-100 border-2 border-slate-200 text-slate-400';
+        if (isCompleted) nodeClasses = 'bg-nile border-2 border-nile text-white shadow-sm';
+        else if (isActive) nodeClasses = 'bg-obsidian border-2 border-gold text-white pulse-ring shadow-md';
+
+        let cardClasses = 'bg-surface border-slate-200/70';
+        if (isActive) cardClasses = 'active-card-gradient border-gold-strong shadow-soft';
+        else if (isCompleted) cardClasses = 'bg-white border-nile-soft';
+
+        let statusPill = `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500">${escapeHtml(t.pendingLabel)}</span>`;
+        if (isCompleted) statusPill = `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-nile-soft text-nile">${escapeHtml(t.completedLabel)} ✓</span>`;
+        else if (isActive) statusPill = `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-gold-pill text-obsidian">${escapeHtml(t.currentLabel)}</span>`;
+
+        const displayTitle = escapeHtml(isAr ? step.titleAr : (step.titleEn || step.titleAr));
+        const displayDate = escapeHtml(step.date || t.pendingLabel);
+        const safeIcon = escapeHtml(step.icon || '⏳');
+        const timeMarkup = step.time
+          ? `<span class="inline-flex items-center gap-1 text-xs font-semibold text-slate-500" dir="ltr">
+               <svg class="w-3.5 h-3.5 text-gold-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+               ${escapeHtml(step.time)}
+             </span>`
+          : '';
+
+        const li = document.createElement('li');
+        li.className = 'relative flex items-start gap-4 pb-5 last:pb-0';
+        li.innerHTML = `
+          ${!isLast ? `<span class="absolute top-11 bottom-0 start-[1.3rem] w-0.5 ${lineColor} rounded-full" aria-hidden="true"></span>` : ''}
+          <div class="relative z-10 w-11 h-11 rounded-full flex items-center justify-center shrink-0 text-lg ${nodeClasses}">
+            <span>${safeIcon}</span>
+          </div>
+          <div class="flex-1 min-w-0 rounded-xl border p-3.5 sm:p-4 transition-all ${cardClasses}">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-xs font-bold text-slate-400" dir="ltr">${idx + 1}.</span>
+                <h4 class="text-sm sm:text-base font-bold truncate ${isActive ? 'text-obsidian' : (isCompleted ? 'text-slate-800' : 'text-slate-500')}">
+                  ${displayTitle}
+                </h4>
+              </div>
+              ${statusPill}
+            </div>
+            <div class="mt-2 flex flex-wrap items-center gap-4 text-xs sm:text-sm ${step.completed ? 'text-slate-600 font-semibold' : 'text-slate-400 font-medium'}">
+              <span class="inline-flex items-center gap-1.5" dir="ltr">
+                ${step.date ? `<svg class="w-3.5 h-3.5 text-gold-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>` : ''}
+                ${displayDate}
+              </span>
+              ${timeMarkup}
+            </div>
+          </div>
+        `;
+        list.appendChild(li);
+      });
+
+      document.querySelectorAll('.lang-option').forEach(btn => {
+        const isSelected = btn.getAttribute('data-lang') === currentLang;
+        btn.querySelector('.lang-check').classList.toggle('hidden', !isSelected);
+      });
+
+      updateShareUrlField();
+    }
+
+    function populateAdminInfoInputs() {
+      document.getElementById('edit-shipment-id').value = state.shipmentId || '';
+      document.getElementById('edit-packages').value = state.packages || 1;
+      document.getElementById('edit-sender').value = state.senderAr || '';
+      document.getElementById('edit-sender-en').value = state.senderEn || '';
+      document.getElementById('edit-receiver').value = state.receiverAr || '';
+      document.getElementById('edit-receiver-en').value = state.receiverEn || '';
+      document.getElementById('edit-destination').value = state.destinationAr || '';
+      document.getElementById('edit-destination-en').value = state.destinationEn || '';
+      document.getElementById('edit-greeting').value = state.greetingAr || '';
+      document.getElementById('edit-greeting-en').value = state.greetingEn || '';
+      document.getElementById('edit-phones').value = state.phones || '';
+    }
+
+    function renderAdminStages() {
+      const container = document.getElementById('admin-stages-list');
+      container.innerHTML = '';
+
+      state.steps.forEach((step, idx) => {
+        const card = document.createElement('div');
+        card.className = `p-3.5 rounded-xl border transition-all ${step.completed ? 'bg-obsidian border-gold-strong' : 'bg-obsidian-dim border-white/10'}`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-white/10 text-gold text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+              <button type="button" data-action="toggle" data-idx="${idx}"
+                class="px-3 py-1 rounded-full text-xs font-bold transition-all ${step.completed ? 'bg-gold text-obsidian' : 'bg-white/10 text-slate-300 hover:bg-white/20'}">
+                ${step.completed ? 'مكتمل ✓' : 'قيد الانتظار'}
+              </button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-action="now" data-idx="${idx}" class="px-2.5 py-1 rounded-lg bg-nile hover-nile-light text-white text-xs font-bold transition-colors">
+                الآن / Now
+              </button>
+              <button type="button" data-action="delete" data-idx="${idx}" class="p-1.5 rounded-lg bg-red-500/15 hover:bg-red-600 text-red-400 hover:text-white transition-colors" aria-label="حذف المرحلة">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-12 gap-2">
+            <div class="col-span-2">
+              <label class="block text-xs text-slate-400 mb-1">أيقونة</label>
+              <input type="text" data-field="icon" data-idx="${idx}" value="${escapeHtml(step.icon)}" class="w-full px-2 py-1.5 rounded-lg bg-charcoal border border-white/15 text-center text-sm outline-none focus-gold" />
+            </div>
+            <div class="col-span-5">
+              <label class="block text-xs text-slate-400 mb-1">الاسم (عربي)</label>
+              <input type="text" data-field="titleAr" data-idx="${idx}" value="${escapeHtml(step.titleAr)}" class="w-full px-2.5 py-1.5 rounded-lg bg-charcoal border border-white/15 text-white text-xs outline-none focus-gold" />
+            </div>
+            <div class="col-span-5">
+              <label class="block text-xs text-slate-400 mb-1">Name (EN)</label>
+              <input type="text" data-field="titleEn" data-idx="${idx}" value="${escapeHtml(step.titleEn)}" class="w-full px-2.5 py-1.5 rounded-lg bg-charcoal border border-white/15 text-white text-xs outline-none focus-gold" dir="ltr" />
+            </div>
+            <div class="col-span-6">
+              <label class="block text-xs text-slate-400 mb-1">التاريخ (DD/MM/YYYY)</label>
+              <input type="text" data-field="date" data-idx="${idx}" value="${escapeHtml(step.date)}" placeholder="21/12/2026" class="w-full px-2.5 py-1.5 rounded-lg bg-charcoal border border-white/15 text-white text-xs outline-none focus-gold" dir="ltr" />
+            </div>
+            <div class="col-span-6">
+              <label class="block text-xs text-slate-400 mb-1">الوقت (HH:MM)</label>
+              <input type="text" data-field="time" data-idx="${idx}" value="${escapeHtml(step.time)}" placeholder="15:45" class="w-full px-2.5 py-1.5 rounded-lg bg-charcoal border border-white/15 text-white text-xs outline-none focus-gold" dir="ltr" />
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll('input[data-field]').forEach(input => {
+        input.addEventListener('input', (e) => {
+          const idx = Number(e.target.getAttribute('data-idx'));
+          const field = e.target.getAttribute('data-field');
+          state.steps[idx][field] = e.target.value;
+          saveState();
+          renderMainView();
+        });
+      });
+
+      container.querySelectorAll('button[data-action]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-idx'));
+          const action = btn.getAttribute('data-action');
+          if (action === 'toggle') {
+            state.steps[idx].completed = !state.steps[idx].completed;
+            if (state.steps[idx].completed && !state.steps[idx].date) {
+              const dt = getCurrentFormattedDateTime();
+              state.steps[idx].date = dt.date;
+              state.steps[idx].time = dt.time;
+            }
+          } else if (action === 'now') {
+            const dt = getCurrentFormattedDateTime();
+            state.steps[idx].date = dt.date;
+            state.steps[idx].time = dt.time;
+            state.steps[idx].completed = true;
+          } else if (action === 'delete') {
+            if (state.steps.length <= 1) return;
+            state.steps.splice(idx, 1);
+          }
+          saveState();
+          renderAdminStages();
+          renderMainView();
+        });
+      });
+    }
+
+    async function copyToClipboard(text) {
+      let copied = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (e) {}
+      }
+      if (!copied) {
+        const tempInput = document.createElement('input');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(tempInput);
+      }
+      showToast(uiText[currentLang].copiedToast);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applySavedLogo();
+      renderMainView();
+
+      const langBtn = document.getElementById('lang-btn');
+      const langMenu = document.getElementById('lang-menu');
+      langBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        langMenu.classList.toggle('hidden');
+      });
+      document.addEventListener('click', () => langMenu.classList.add('hidden'));
+      document.querySelectorAll('.lang-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentLang = btn.getAttribute('data-lang');
+          renderMainView();
+          langMenu.classList.add('hidden');
+        });
+      });
+
+      document.getElementById('print-btn').addEventListener('click', () => window.print());
+      document.getElementById('share-btn').addEventListener('click', () => copyToClipboard(getShareUrl()));
+      document.getElementById('copy-share-url-btn').addEventListener('click', () => copyToClipboard(getShareUrl()));
+
+      const logoFileInput = document.getElementById('logo-file-input');
+      const triggerLogoUpload = () => logoFileInput.click();
+      document.getElementById('change-logo-btn').addEventListener('click', triggerLogoUpload);
+      document.getElementById('admin-change-logo-btn').addEventListener('click', triggerLogoUpload);
+      logoFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try { localStorage.setItem(LOGO_STORAGE_KEY, ev.target.result); } catch (err) {}
+          applyLogo(ev.target.result);
+          showToast(uiText[currentLang].logoUpdatedToast);
+        };
+        reader.readAsDataURL(file);
+      });
+      document.getElementById('admin-reset-logo-btn').addEventListener('click', () => {
+        try { localStorage.removeItem(LOGO_STORAGE_KEY); } catch (e) {}
+        applyLogo(DEFAULT_LOGO_SVG);
+        showToast(uiText[currentLang].resetToast);
+      });
+
+      const overlay = document.getElementById('admin-drawer-overlay');
+      const openAdmin = () => {
+        populateAdminInfoInputs();
+        renderAdminStages();
+        updateShareUrlField();
+        overlay.classList.remove('hidden');
+      };
+      const closeAdmin = () => overlay.classList.add('hidden');
+      document.getElementById('open-admin-btn').addEventListener('click', openAdmin);
+      document.getElementById('close-admin-btn').addEventListener('click', closeAdmin);
+      document.getElementById('done-admin-btn').addEventListener('click', closeAdmin);
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeAdmin();
+      });
+
+      document.querySelectorAll('.admin-tab').forEach(tabBtn => {
+        tabBtn.addEventListener('click', () => {
+          const target = tabBtn.getAttribute('data-tab');
+          document.querySelectorAll('.admin-tab').forEach(b => {
+            b.classList.remove('border-gold', 'text-gold', 'bg-charcoal');
+            b.classList.add('border-transparent', 'text-slate-400');
+          });
+          tabBtn.classList.add('border-gold', 'text-gold', 'bg-charcoal');
+          tabBtn.classList.remove('border-transparent', 'text-slate-400');
+          document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.add('hidden'));
+          document.getElementById(`tab-${target}`).classList.remove('hidden');
+        });
+      });
+
+      const infoBindings = [
+        ['edit-shipment-id', 'shipmentId'],
+        ['edit-packages', 'packages'],
+        ['edit-sender', 'senderAr'],
+        ['edit-sender-en', 'senderEn'],
+        ['edit-receiver', 'receiverAr'],
+        ['edit-receiver-en', 'receiverEn'],
+        ['edit-destination', 'destinationAr'],
+        ['edit-destination-en', 'destinationEn'],
+        ['edit-greeting', 'greetingAr'],
+        ['edit-greeting-en', 'greetingEn'],
+        ['edit-phones', 'phones']
+      ];
+      infoBindings.forEach(([elId, key]) => {
+        document.getElementById(elId).addEventListener('input', (e) => {
+          state[key] = e.target.value;
+          saveState();
+          renderMainView();
+        });
+      });
+
+      document.getElementById('add-stage-btn').addEventListener('click', () => {
+        state.steps.push({ icon: '🚚', titleAr: 'مرحلة جديدة', titleEn: 'New Stage', date: '', time: '', completed: false });
+        saveState();
+        renderAdminStages();
+        renderMainView();
+      });
+
+      document.getElementById('export-json-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `shipment-${state.shipmentId || '1368'}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      const importInput = document.getElementById('import-json-input');
+      document.getElementById('import-json-btn').addEventListener('click', () => importInput.click());
+      importInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!parsed || !Array.isArray(parsed.steps)) throw new Error('Invalid format');
+            state = parsed;
+            saveState();
+            populateAdminInfoInputs();
+            renderAdminStages();
+            renderMainView();
+            showToast(uiText[currentLang].importSuccessToast);
+          } catch (err) {
+            showToast(uiText[currentLang].importErrorToast);
+          }
+        };
+        reader.readAsText(file);
+        importInput.value = '';
+      });
+
+      document.getElementById('reset-default-btn').addEventListener('click', () => {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        saveState();
+        populateAdminInfoInputs();
+        renderAdminStages();
+        renderMainView();
+        showToast(uiText[currentLang].resetToast);
+      });
+    });
+  </script>
+</body>
+</html>
